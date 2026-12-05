@@ -47,7 +47,9 @@ enum PRForecast {
         let factor = 1 + Double(reps) / 30
         let current = Units.display(fitted / factor)
         let step: Double = AppSettings.shared.unit == .lb ? (current >= 100 ? 25 : 10) : (current >= 50 ? 10 : 5)
-        let targetDisplay = (current / step).rounded(.down) * step + step
+        // Never forecast a weight already lifted for the target reps in this window.
+        let done = Units.display(pts.flatMap(\.sets).filter { $0.reps >= reps }.map(\.weight).max() ?? 0)
+        let targetDisplay = (max(current, done) / step).rounded(.down) * step + step
         let target = Units.pounds(fromDisplay: targetDisplay)
         let need = target * factor
         let days = (need - fitted) / slope
