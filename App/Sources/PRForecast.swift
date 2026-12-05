@@ -46,10 +46,11 @@ enum PRForecast {
         guard perWeek >= max(0.5, fitted * 0.0025) else { return .flat(perWeek: perWeek, sessions: pts.count) }
         let factor = 1 + Double(reps) / 30
         let current = Units.display(fitted / factor)
-        let step: Double = AppSettings.shared.unit == .lb ? (current >= 100 ? 25 : 10) : (current >= 50 ? 10 : 5)
         // Never forecast a weight already lifted for the target reps in this window.
         let done = Units.display(pts.flatMap(\.sets).filter { $0.reps >= reps }.map(\.weight).max() ?? 0)
-        let targetDisplay = (max(current, done) / step).rounded(.down) * step + step
+        let base = max(current, done)
+        let step: Double = AppSettings.shared.unit == .lb ? (base >= 100 ? 25 : 10) : (base >= 50 ? 10 : 5)
+        let targetDisplay = (base / step).rounded(.down) * step + step
         let target = Units.pounds(fromDisplay: targetDisplay)
         let need = target * factor
         let days = (need - fitted) / slope
