@@ -72,6 +72,17 @@ struct SettingsView: View {
                     HStack { Text("Goal rate"); Spacer(); Text("\(Fmt.signed(Units.display(settings.goalRate), decimals: 2)) \(Units.unitLabel)/wk").foregroundStyle(Palette.secondary) }
                 }
             }
+            Section {
+                Toggle("Sunday evening notification", isOn: Binding(get: { settings.weeklyRecapNotify }, set: { on in
+                    settings.weeklyRecapNotify = on
+                    WeeklyRecaps.scheduleNotification(enabled: on, ask: on)
+                }))
+                .tint(Palette.cyan)
+            } header: {
+                Text("Weekly recap")
+            } footer: {
+                Text("A summary of your week arrives Sundays at 6 pm. The recap card on Today stays either way.")
+            }
             Section("Progress photos") {
                 Toggle("Lock with Face ID", isOn: Binding(get: { settings.photoLock }, set: { on in
                     Task {

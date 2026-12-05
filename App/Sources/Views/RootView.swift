@@ -14,6 +14,7 @@ enum Route: Hashable {
     case liftStats
     case photos
     case photoCompare(String)
+    case weeklyRecap
 }
 
 final class Router: ObservableObject {
@@ -75,6 +76,7 @@ struct RootView: View {
             DebugLaunch.apply(router: router, context: context)
             #endif
             Wrapped.scheduleNotification()
+            WeeklyRecaps.scheduleNotification()
             PhotoStore.scheduleReminder(context: context)
         }
         .onChange(of: manual.map(\.savedToHealth)) { _, _ in
@@ -121,6 +123,7 @@ struct RouteView: View {
         case .liftStats: LiftStatsView()
         case .photos: ProgressPhotosView()
         case .photoCompare(let pose): PhotoCompareView(pose: PhotoPose(rawValue: pose) ?? .front)
+        case .weeklyRecap: WeeklyRecapView()
         }
     }
 }
@@ -176,6 +179,7 @@ enum DebugLaunch {
                     if let run { router.push(.run(run.id)) }
                 }
             case "stats": router.push(.liftStats)
+            case "recap": router.push(.weeklyRecap)
             case "photos": router.push(.photos)
             case "compare": router.push(.photos); router.push(.photoCompare("front"))
             case "settings": router.push(.settings)

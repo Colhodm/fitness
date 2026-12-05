@@ -17,6 +17,7 @@ struct ExerciseHistoryView: View {
     @State private var editing = false
 
     private var sessions: [Session] { Analytics.sessions(exercise) }
+    @EnvironmentObject private var health: HealthStore
 
     private var metrics: [String] {
         switch exercise.kind {
@@ -77,8 +78,9 @@ struct ExerciseHistoryView: View {
             } else {
                 chartCard(shown, all: all)
                 switch exercise.kind {
-                case .weightReps: nextStep(all); repPRs(all)
-                case .bodyweight, .assisted: nextStep(all)
+                case .weightReps: forecastCard(all); standardCard(all); nextStep(all); repPRs(all)
+                case .bodyweight: standardCard(all); nextStep(all)
+                case .assisted: nextStep(all)
                 case .timed, .distanceWeight: nextTarget(all)
                 }
                 if exercise.kind != .weightReps { bests(all) }
@@ -100,6 +102,42 @@ struct ExerciseHistoryView: View {
         }
         if exercise.perSide { parts.append(exercise.equipment == .dumbbell || exercise.equipment == .kettlebell ? "per hand" : "per side") }
         return parts.joined(separator: " · ")
+    }
+
+    // MARK: Strength standard
+    @ViewBuilder private func standardCard(_ all: [Session]) -> some View {
+        if StrengthStandards.thresholds(exercise) != nil {
+            let trend = BodyMath.trend(health.weights)
+            Card {
+                CardTitle(title: "Strength standard", trailing: trend.last.map { "at \(Fmt.wu($0.trend)) trend" })
+                if trend.isEmpty {
+                    Text(StrengthCopy.noBodyweight).font(.system(size: 15)).foregroundStyle(Palette.secondary).padding(.top, 8)
+                } else if let s = StrengthStandards.standing(exercise, sessions: all, trend: trend) {
+                    StrengthStandingRow(standing: s, showName: false).padding(.top, 10)
+                    Text("Est. 1RM \(Fmt.wu(s.e1RM))\(s.bodyweightLift ? " incl. bodyweight" : "") · \(StrengthCopy.source)")
+                        .font(.system(size: 12)).foregroundStyle(Palette.tertiary).padding(.top, 8)
+                } else {
+                    Text("No sessions in the last 8 weeks.").font(.system(size: 15)).foregroundStyle(Palette.secondary).padding(.top, 8)
+                }
+            }
+        }
+    }
+
+    // MARK: PR forecast
+    private func forecastCard(_ all: [Session]) -> some View {
+        let f = PRForecast.forecast(all)
+        return Card {
+            CardTitle(title: "PR forecast")
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: f.projection != nil ? "chart.line.uptrend.xyaxis" : "minus.circle")
+                    .font(.system(size: 17, weight: .semibold)).foregroundStyle(f.projection != nil ? Palette.cyan : Palette.secondary)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(PRForecast.headline(f)).font(.system(size: 17, weight: .semibold))
+                    Text(PRForecast.detail(f)).font(.system(size: 13)).foregroundStyle(Palette.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(.top, 10)
+        }
     }
 
     // MARK: Chart
@@ -145,7 +183,8 @@ struct ExerciseHistoryView: View {
 
     @ViewBuilder
     private func chart(_ points: [(date: Date, value: Double)], selectedSession: Session?) -> some View {
-        let lo = points.map(\.value).min() ?? 0, hi = points.map(\.value).max() ?? 1
+        let projection = exercise.kind == .weightReps && metric == 0 ? PRForecast.forecast(sessions).projection : nil
+        let lo = points.map(\.value).min() ?? 0, hi = max(points.map(\.value).max() ?? 1, projection.map { Units.display($0.to.e1RM) } ?? 0)
         let pad = max(1, (hi - lo) * 0.15)
         if points.isEmpty {
             Text("No sessions in this range").font(.system(size: 15)).foregroundStyle(Palette.secondary)
@@ -170,10 +209,21 @@ struct ExerciseHistoryView: View {
         } else {
             Chart {
                 ForEach(points, id: \.date) { p in
-                    LineMark(x: .value("Date", p.date), y: .value("Value", p.value))
+                    LineMark(x: .value("Date", p.date), y: .value("Value", p.value), series: .value("Series", "Actual"))
                         .foregroundStyle(Palette.orange).lineStyle(StrokeStyle(lineWidth: 2.5))
                     PointMark(x: .value("Date", p.date), y: .value("Value", p.value))
                         .foregroundStyle(Palette.orange).symbolSize(p.date == points.last?.date ? 60 : 18)
+                }
+                if let p = projection {
+                    ForEach([(p.from.date, p.from.e1RM), (p.to.date, p.to.e1RM)], id: \.0) { d, v in
+                        LineMark(x: .value("Date", d), y: .value("Value", Units.display(v)), series: .value("Series", "Forecast"))
+                            .foregroundStyle(Palette.cyan).lineStyle(StrokeStyle(lineWidth: 2, dash: [5, 4]))
+                    }
+                    PointMark(x: .value("Date", p.to.date), y: .value("Value", Units.display(p.to.e1RM)))
+                        .foregroundStyle(Palette.cyan).symbolSize(40)
+                        .annotation(position: .bottom, alignment: .trailing, spacing: 4) {
+                            Text("\(Fmt.w(p.target))×\(p.reps)").font(.system(size: 11, weight: .semibold)).foregroundStyle(Palette.cyan)
+                        }
                 }
                 if let s = selectedSession ?? (points.isEmpty ? nil : sessions.last) {
                     RuleMark(x: .value("Date", s.date)).foregroundStyle(Palette.secondary.opacity(0.6))

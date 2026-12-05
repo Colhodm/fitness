@@ -30,8 +30,8 @@ struct TrendsView: View {
             }
             .padding(.top, 8)
             let saved = settings.savedStatViews.compactMap { s in ExploreConfig.decode(s).map { (s, $0) } }
+            let data = StatsData(workouts: workouts, weights: health.weights)
             if !saved.isEmpty {
-                let data = StatsData(workouts: workouts, weights: health.weights)
                 ForEach(saved, id: \.0) { json, config in
                     ExploreChartCard(config: config, data: data, onRemove: { settings.savedStatViews.removeAll { $0 == json } }) { drill = $0 }
                 }
@@ -41,6 +41,8 @@ struct TrendsView: View {
                            message: "Relative strength and training load show up after a few workouts. Weight vs. lean mass uses Apple Health.")
             } else {
                 relativeStrength(trend)
+                strengthStandards(trend)
+                MuscleMapCard(data: data)
                 trainingLoad
             }
             if !trend.isEmpty { weightVsLean(trend) }
@@ -89,6 +91,33 @@ struct TrendsView: View {
                     }
                     .padding(.vertical, 10)
                 }
+            }
+        }
+    }
+
+    // MARK: Strength standards
+    private func strengthStandards(_ trend: [TrendPoint]) -> some View {
+        let order = { (e: Exercise) in StrengthStandards.order.firstIndex(of: e.name.lowercased()) ?? 99 }
+        let lifts = exercises.filter { StrengthStandards.thresholds($0) != nil }.sorted { order($0) < order($1) }
+        let standings = lifts.compactMap { StrengthStandards.standing($0, sessions: Analytics.sessions($0), trend: trend) }
+        return Card {
+            Text("Strength standards").font(.system(size: 17, weight: .semibold))
+            Text("Best est. 1RM in the last 8 weeks ÷ trend bodyweight").font(.system(size: 13)).foregroundStyle(Palette.secondary)
+            if trend.isEmpty {
+                Text(StrengthCopy.noBodyweight).font(.system(size: 15)).foregroundStyle(Palette.secondary).padding(.top, 10)
+            } else if standings.isEmpty {
+                Text("Log bench, squat, deadlift, overhead press, rows or pull-ups to see your level.")
+                    .font(.system(size: 15)).foregroundStyle(Palette.secondary).padding(.top, 10)
+            }
+            ForEach(Array(standings.enumerated()), id: \.element.lift) { i, s in
+                if i > 0 { RowDivider() }
+                Button {
+                    if let ex = lifts.first(where: { $0.name == s.lift }) { Router.shared.push(.exercise(ex.persistentModelID)) }
+                } label: { StrengthStandingRow(standing: s).padding(.vertical, 10).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+            }
+            if !standings.isEmpty {
+                Text(StrengthCopy.source).font(.system(size: 12)).foregroundStyle(Palette.tertiary).padding(.top, 6)
             }
         }
     }

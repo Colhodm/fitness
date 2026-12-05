@@ -45,6 +45,9 @@ final class AppSettings: ObservableObject {
     @Published var photoReminderMinutes: Int { didSet { d.set(photoReminderMinutes, forKey: "photoReminderMinutes") } }
     @Published var wrappedSeenYear: Int { didSet { d.set(wrappedSeenYear, forKey: "wrappedSeenYear") } }
     @Published var dailyStepGoal: Int { didSet { d.set(dailyStepGoal, forKey: "dailyStepGoal") } }
+    @Published var weeklyRecapNotify: Bool { didSet { d.set(weeklyRecapNotify, forKey: "weeklyRecapNotify") } }
+    /// Week start (seconds since 1970) of the recap card last dismissed on Today.
+    @Published var recapDismissedWeek: Double { didSet { d.set(recapDismissedWeek, forKey: "recapDismissedWeek") } }
 
     init() {
         d.register(defaults: [
@@ -56,6 +59,7 @@ final class AppSettings: ObservableObject {
             "weeklyLiftGoal": 4, "weeklyRunGoal": 15.0, "goalWeight": 0.0, "goalRate": -0.5,
             "onboardingDone": false,
             "photoLock": false, "photoBackup": false, "photoReminderWeeks": 2, "photoReminderMinutes": 480, "wrappedSeenYear": 0, "dailyStepGoal": 8000,
+            "weeklyRecapNotify": true, "recapDismissedWeek": 0.0,
         ])
         unit = WeightUnit(rawValue: d.string(forKey: "unit") ?? "lb") ?? .lb
         barWeightLb = d.double(forKey: "barWeightLb")
@@ -82,6 +86,8 @@ final class AppSettings: ObservableObject {
         photoReminderMinutes = d.integer(forKey: "photoReminderMinutes")
         wrappedSeenYear = d.integer(forKey: "wrappedSeenYear")
         dailyStepGoal = d.integer(forKey: "dailyStepGoal")
+        weeklyRecapNotify = d.bool(forKey: "weeklyRecapNotify")
+        recapDismissedWeek = d.double(forKey: "recapDismissedWeek")
     }
 
     static let allPlatesLb: [Double] = [45, 35, 25, 10, 5, 2.5]

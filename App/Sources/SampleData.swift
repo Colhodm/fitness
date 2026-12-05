@@ -91,6 +91,7 @@ struct SampleHealth {
             let full = 6_500 + rng.range(0, 7_500) + (s.runs.contains { cal.isDate($0.start, inSameDayAs: day) } ? 5_000 : 0)
             s.steps.append(DaySteps(date: day, count: (i == 0 ? full * 0.55 : full).rounded()))
         }
+        if flag("-noWeights") { s.weights = []; s.bodyFat = []; s.lean = [] }
         return s
     }
 

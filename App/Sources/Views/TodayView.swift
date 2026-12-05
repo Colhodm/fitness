@@ -9,6 +9,7 @@ struct TodayView: View {
     @EnvironmentObject var router: Router
     @Query(sort: \Workout.startedAt, order: .reverse) private var workouts: [Workout]
     @Query(sort: \Routine.order) private var routines: [Routine]
+    @Query private var exercises: [Exercise]
 
     private var finished: [Workout] { workouts.filter { $0.endedAt != nil } }
 
@@ -37,6 +38,7 @@ struct TodayView: View {
             if finished.isEmpty {
                 FirstDayView()
             } else {
+                recapCard
                 trendCard
                 weekCard
                 stepsCard
@@ -50,6 +52,18 @@ struct TodayView: View {
         #if DEBUG
         .onAppear { if ProcessInfo.processInfo.arguments.contains("-wrapped") { showWrapped = true } }
         #endif
+    }
+
+    // MARK: Weekly recap
+    @ViewBuilder private var recapCard: some View {
+        let week = WeeklyRecaps.latestWeek()
+        if settings.recapDismissedWeek != week.timeIntervalSince1970 {
+            let recap = WeeklyRecaps.build(week: week, workouts: workouts, exercises: exercises, health: health, settings: settings)
+            if !recap.isEmpty {
+                WeeklyRecapCard(recap: recap, onOpen: { router.push(.weeklyRecap) },
+                                onDismiss: { withAnimation { settings.recapDismissedWeek = week.timeIntervalSince1970 } })
+            }
+        }
     }
 
     // MARK: Trend weight
