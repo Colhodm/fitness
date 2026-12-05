@@ -35,10 +35,10 @@ struct TodayView: View {
                 }
                 .buttonStyle(.plain)
             }
+            recapCard
             if finished.isEmpty {
                 FirstDayView()
             } else {
-                recapCard
                 trendCard
                 weekCard
                 stepsCard
