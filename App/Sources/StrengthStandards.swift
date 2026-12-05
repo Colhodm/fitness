@@ -66,7 +66,9 @@ enum StrengthStandards {
 
     /// Best est. 1RM of a session in pounds; bodyweight lifts include bodyweight at that date.
     static func e1RM(_ s: Session, kind: ExerciseKind, bodyweight bw: Double) -> Double {
-        s.sets.filter { $0.reps > 0 && $0.reps <= 12 }.map { set in
+        // Bodyweight tiers are based on high-rep sets (~15–25 reps), so allow those through for them.
+        let maxReps = kind == .bodyweight ? 30 : 12
+        return s.sets.filter { $0.reps > 0 && $0.reps <= maxReps }.map { set in
             let load = kind == .bodyweight ? bw + set.weight : set.weight
             return Analytics.e1RM(load, set.reps)
         }.max() ?? 0
