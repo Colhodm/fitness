@@ -28,6 +28,7 @@ struct LiftRunBodyApp: App {
             HealthStore.shared.sample = SampleHealth.make()
             if ProcessInfo.processInfo.arguments.contains("-sampleData") && !SampleHealth.flag("-firstDay") {
                 SampleLifting.seed(context)
+                SampleMobility.seed(context)
             }
             AppSettings.shared.onboardingDone = !SampleHealth.flag("-onboarding")
             AppSettings.shared.goalWeight = 178

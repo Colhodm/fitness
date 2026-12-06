@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0293B8366297F49EAB1D5B2D /* TreadmillImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C024EC8D7ED70B668D8FDD4 /* TreadmillImportView.swift */; };
+		0553145BC3AB585E5EE534AD /* Mobility.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3B69BEBA4EC54853C327230 /* Mobility.swift */; };
 		09D408F4C7CFC2DF2F7FC6E4 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D88D3424F22F50139637F6A /* Components.swift */; };
 		0B6BE6634F8FE5588A52D6B5 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AF596A3556F0CD2532451F /* Palette.swift */; };
 		1178D7F19ABBA803B5AD694A /* RestActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD895B8B4A097249F8B41DED /* RestActivityAttributes.swift */; };
@@ -39,6 +40,7 @@
 		6F56D76CB44FB224A2842524 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD508876173D867872114A9B /* AppGroup.swift */; };
 		71665C5212EAA70363281DAF /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97E0D74DAC8FC58ECE3BE14 /* TodayView.swift */; };
 		76657165AD11617BA11DABA2 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC97BBEA484477A4193E91B7 /* Library.swift */; };
+		77CBB122369A90B7B3EB985E /* CameraCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3C56B571F7BCC5FEBF439C9 /* CameraCheckView.swift */; };
 		79DB1FC17AC5B9C115FD0020 /* StrengthStandardsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 312837E2C79716E8ACAB6E2F /* StrengthStandardsView.swift */; };
 		7DA839A9908BA20EEBB626CA /* ProgressPhotosView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98D6BE8ADAF34E495A18C1D2 /* ProgressPhotosView.swift */; };
 		7F39DF765EFC7B2F5B294ADA /* WorkoutSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = B306F69AFFEFD24EE8CF9CBD /* WorkoutSession.swift */; };
@@ -50,10 +52,12 @@
 		9589159C4D88CD0995CBFA96 /* NotesImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6981CB82B3FC469BB1E6ACB5 /* NotesImporter.swift */; };
 		9C71637829234913D6A21AD1 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = F11D6369B37A1DD7BAA521EF /* WidgetSnapshot.swift */; };
 		9E46A89F8383F84BE5FC5F29 /* RestActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD895B8B4A097249F8B41DED /* RestActivityAttributes.swift */; };
+		A490EBC0A6C3CFC0A80475BD /* PoseAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FE2807635C321F422F6BCFE /* PoseAnalyzer.swift */; };
 		ABEADA532A2D7E192490CCFA /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D46AFF5C96B0E49E26CA963 /* PhotoStore.swift */; };
 		B15A129518D6C54BFEE5DAE9 /* EditorViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 284F87D0090F8E16B9F3A85A /* EditorViews.swift */; };
 		B3E3FB4F12F4C7DE5C96692A /* RunsViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91F78C53F87940A852BF442 /* RunsViews.swift */; };
 		B6B51EBF7B7EDD550703826A /* WrappedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67DA3461914F5807E570291C /* WrappedView.swift */; };
+		BAC38E06F93FEB4BF6461A67 /* MobilityViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816C428182B41E4D5091F23D /* MobilityViews.swift */; };
 		C187EA909FDDD2BE800F6F6A /* WeeklyRecap.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD61A51B001FDF5FD370CB4B /* WeeklyRecap.swift */; };
 		D46B7CF4F5311463346105DB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4E6FF3E99BF87D3B00938FAC /* SwiftUI.framework */; };
 		D478F52FFB841B587A47BFDC /* WeeklyRecapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F19D61BFA3F236DE71C4DEE /* WeeklyRecapView.swift */; };
@@ -116,6 +120,7 @@
 		6A5C63A99C73A3D30B5FA478 /* WidgetSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSync.swift; sourceTree = "<group>"; };
 		71C146BFF0F40208DED1EC96 /* SetKeypad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetKeypad.swift; sourceTree = "<group>"; };
 		801BA487AEDC4DB58098EB90 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		816C428182B41E4D5091F23D /* MobilityViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobilityViews.swift; sourceTree = "<group>"; };
 		8273AA8435F66F575D8B2352 /* LiftRunBodyWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LiftRunBodyWidgets.entitlements; sourceTree = "<group>"; };
 		833E4369B5B4769038E23680 /* Progression.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Progression.swift; sourceTree = "<group>"; };
 		88AF596A3556F0CD2532451F /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
@@ -125,8 +130,10 @@
 		98BB8ADB3194D62841597121 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
 		98D6BE8ADAF34E495A18C1D2 /* ProgressPhotosView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressPhotosView.swift; sourceTree = "<group>"; };
 		99DE0F74BC53066A7BB310EE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		9FE2807635C321F422F6BCFE /* PoseAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PoseAnalyzer.swift; sourceTree = "<group>"; };
 		A1F7F6DA6B8B22009F36192B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		B306F69AFFEFD24EE8CF9CBD /* WorkoutSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutSession.swift; sourceTree = "<group>"; };
+		B3B69BEBA4EC54853C327230 /* Mobility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mobility.swift; sourceTree = "<group>"; };
 		B45BC47002E01CB050F5C4AE /* LiftHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiftHomeView.swift; sourceTree = "<group>"; };
 		B878697B8226BBC101263338 /* ExerciseHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseHistoryView.swift; sourceTree = "<group>"; };
 		B97E0D74DAC8FC58ECE3BE14 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
@@ -136,6 +143,7 @@
 		CC56F3D77439454BB3D269DB /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		CD61A51B001FDF5FD370CB4B /* WeeklyRecap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyRecap.swift; sourceTree = "<group>"; };
 		CD895B8B4A097249F8B41DED /* RestActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestActivityAttributes.swift; sourceTree = "<group>"; };
+		D3C56B571F7BCC5FEBF439C9 /* CameraCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCheckView.swift; sourceTree = "<group>"; };
 		D85BBD7CDBC653F9A88A78E4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		DCD820BF6B4FA1CBAD241133 /* LiftRunBody.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LiftRunBody.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DFD4966F6D10D9993D6B2736 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
@@ -197,11 +205,13 @@
 			children = (
 				04559C0D99FA981A3EBCEBBF /* ActiveWorkoutView.swift */,
 				407DA2B9EE6E189D814112C4 /* BodyView.swift */,
+				D3C56B571F7BCC5FEBF439C9 /* CameraCheckView.swift */,
 				1D88D3424F22F50139637F6A /* Components.swift */,
 				284F87D0090F8E16B9F3A85A /* EditorViews.swift */,
 				B878697B8226BBC101263338 /* ExerciseHistoryView.swift */,
 				B45BC47002E01CB050F5C4AE /* LiftHomeView.swift */,
 				B99B5028F32B8A5C1B16DA18 /* LiftStatsView.swift */,
+				816C428182B41E4D5091F23D /* MobilityViews.swift */,
 				122ECEA7FFCEC0D06C372F6F /* MuscleMapView.swift */,
 				FF802297A1EE43D57B1BFBB5 /* OnboardingImport.swift */,
 				98D6BE8ADAF34E495A18C1D2 /* ProgressPhotosView.swift */,
@@ -249,9 +259,11 @@
 				242798B600CDDAAF597E22AD /* HealthStore.swift */,
 				FC97BBEA484477A4193E91B7 /* Library.swift */,
 				1CE5131A8D2DB2BF0703FF6C /* LiftRunBodyApp.swift */,
+				B3B69BEBA4EC54853C327230 /* Mobility.swift */,
 				99DE0F74BC53066A7BB310EE /* Models.swift */,
 				6981CB82B3FC469BB1E6ACB5 /* NotesImporter.swift */,
 				1D46AFF5C96B0E49E26CA963 /* PhotoStore.swift */,
+				9FE2807635C321F422F6BCFE /* PoseAnalyzer.swift */,
 				3D6A161B878AA3C110E49883 /* PRForecast.swift */,
 				833E4369B5B4769038E23680 /* Progression.swift */,
 				C159F8BAE6F0C553B6CCF673 /* RestTimer.swift */,
@@ -432,6 +444,7 @@
 				88835D26B59C874BCA287CF9 /* AppSettings.swift in Sources */,
 				4EC342672903DA5E7A731745 /* BodyMath.swift in Sources */,
 				63E976E6A8DF01DA127DA5CE /* BodyView.swift in Sources */,
+				77CBB122369A90B7B3EB985E /* CameraCheckView.swift in Sources */,
 				09D408F4C7CFC2DF2F7FC6E4 /* Components.swift in Sources */,
 				B15A129518D6C54BFEE5DAE9 /* EditorViews.swift in Sources */,
 				5A9C9D4EA85C4159325C6946 /* ExerciseHistoryView.swift in Sources */,
@@ -441,6 +454,8 @@
 				417FC92B1E224EDBB3EAB79A /* LiftHomeView.swift in Sources */,
 				35CBA59C332F3257C936C37C /* LiftRunBodyApp.swift in Sources */,
 				4C29D3F9623E7CD548414BF7 /* LiftStatsView.swift in Sources */,
+				0553145BC3AB585E5EE534AD /* Mobility.swift in Sources */,
+				BAC38E06F93FEB4BF6461A67 /* MobilityViews.swift in Sources */,
 				8E09C29441476D627FA918EC /* Models.swift in Sources */,
 				43F572ADD9375B6D313066D2 /* MuscleMapView.swift in Sources */,
 				9589159C4D88CD0995CBFA96 /* NotesImporter.swift in Sources */,
@@ -448,6 +463,7 @@
 				1E83306C2EE462246FEE3EBF /* PRForecast.swift in Sources */,
 				0B6BE6634F8FE5588A52D6B5 /* Palette.swift in Sources */,
 				ABEADA532A2D7E192490CCFA /* PhotoStore.swift in Sources */,
+				A490EBC0A6C3CFC0A80475BD /* PoseAnalyzer.swift in Sources */,
 				7DA839A9908BA20EEBB626CA /* ProgressPhotosView.swift in Sources */,
 				8AE3014E028CF99519BFDC2D /* Progression.swift in Sources */,
 				1178D7F19ABBA803B5AD694A /* RestActivityAttributes.swift in Sources */,

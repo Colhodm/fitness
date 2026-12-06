@@ -15,6 +15,7 @@ enum Route: Hashable {
     case photos
     case photoCompare(String)
     case weeklyRecap
+    case mobilityArea(PersistentIdentifier)
 }
 
 final class Router: ObservableObject {
@@ -23,6 +24,11 @@ final class Router: ObservableObject {
     @Published var paths: [AppTab: NavigationPath] = [:]
     func path(_ t: AppTab) -> Binding<NavigationPath> {
         Binding(get: { self.paths[t] ?? NavigationPath() }, set: { self.paths[t] = $0 })
+    }
+    func pop() {
+        guard var p = paths[tab], !p.isEmpty else { return }
+        p.removeLast()
+        paths[tab] = p
     }
     func push(_ r: Route, on t: AppTab? = nil) {
         let t = t ?? tab
@@ -76,6 +82,8 @@ struct RootView: View {
             DebugLaunch.apply(router: router, context: context)
             #endif
             Wrapped.scheduleNotification()
+            Mobility.pruneClips(context)
+            Mobility.scheduleCameraReminder((try? context.fetch(FetchDescriptor<MobilityCheck>())) ?? [])
             WeeklyRecaps.scheduleNotification()
             PhotoStore.scheduleReminder(context: context)
         }
@@ -124,6 +132,8 @@ struct RouteView: View {
         case .photos: ProgressPhotosView()
         case .photoCompare(let pose): PhotoCompareView(pose: PhotoPose(rawValue: pose) ?? .front)
         case .weeklyRecap: WeeklyRecapView()
+        case .mobilityArea(let id):
+            if let a = context.model(for: id) as? MobilityArea { MobilityAreaView(area: a) }
         }
     }
 }
@@ -180,6 +190,9 @@ enum DebugLaunch {
                 }
             case "stats": router.push(.liftStats)
             case "recap": router.push(.weeklyRecap)
+            case "mobilityArea":
+                let all = (try? context.fetch(FetchDescriptor<MobilityArea>())) ?? []
+                if let a = all.first(where: { $0.kind.title == (parts.count > 1 ? parts[1] : "Ankles") }) { router.push(.mobilityArea(a.persistentModelID), on: .body) }
             case "photos": router.push(.photos)
             case "compare": router.push(.photos); router.push(.photoCompare("front"))
             case "settings": router.push(.settings)

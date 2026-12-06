@@ -4,6 +4,7 @@ enum Palette {
     static let orange = Color(hex: 0xFF9F0A)
     static let orangeLight = Color(hex: 0xFFB340)
     static let cyan = Color(hex: 0x64D2FF)
+    static let green = Color(hex: 0x62D36B)
     static let yellow = Color(hex: 0xFFD60A)
     static let card = Color(hex: 0x1C1C1E)
     static let field = Color(hex: 0x2C2C2E)

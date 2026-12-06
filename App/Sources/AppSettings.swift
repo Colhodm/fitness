@@ -45,6 +45,10 @@ final class AppSettings: ObservableObject {
     @Published var photoReminderMinutes: Int { didSet { d.set(photoReminderMinutes, forKey: "photoReminderMinutes") } }
     @Published var wrappedSeenYear: Int { didSet { d.set(wrappedSeenYear, forKey: "wrappedSeenYear") } }
     @Published var dailyStepGoal: Int { didSet { d.set(dailyStepGoal, forKey: "dailyStepGoal") } }
+    @Published var mobilityCameraSkips: Int { didSet { d.set(mobilityCameraSkips, forKey: "mobilityCameraSkips") } }
+    @Published var mobilityWeeklyGoal: Int { didSet { d.set(mobilityWeeklyGoal, forKey: "mobilityWeeklyGoal") } }
+    /// Used to turn camera pixels into centimetres.
+    @Published var heightCm: Double { didSet { d.set(heightCm, forKey: "heightCm") } }
     @Published var weeklyRecapNotify: Bool { didSet { d.set(weeklyRecapNotify, forKey: "weeklyRecapNotify") } }
     /// Week start (seconds since 1970) of the recap card last dismissed on Today.
     @Published var recapDismissedWeek: Double { didSet { d.set(recapDismissedWeek, forKey: "recapDismissedWeek") } }
@@ -59,7 +63,7 @@ final class AppSettings: ObservableObject {
             "weeklyLiftGoal": 4, "weeklyRunGoal": 15.0, "goalWeight": 0.0, "goalRate": -0.5,
             "onboardingDone": false,
             "photoLock": false, "photoBackup": false, "photoReminderWeeks": 2, "photoReminderMinutes": 480, "wrappedSeenYear": 0, "dailyStepGoal": 8000,
-            "weeklyRecapNotify": true, "recapDismissedWeek": 0.0,
+            "weeklyRecapNotify": true, "mobilityCameraSkips": 0, "mobilityWeeklyGoal": 4, "heightCm": 178.0, "recapDismissedWeek": 0.0,
         ])
         unit = WeightUnit(rawValue: d.string(forKey: "unit") ?? "lb") ?? .lb
         barWeightLb = d.double(forKey: "barWeightLb")
@@ -87,6 +91,9 @@ final class AppSettings: ObservableObject {
         wrappedSeenYear = d.integer(forKey: "wrappedSeenYear")
         dailyStepGoal = d.integer(forKey: "dailyStepGoal")
         weeklyRecapNotify = d.bool(forKey: "weeklyRecapNotify")
+        mobilityCameraSkips = d.integer(forKey: "mobilityCameraSkips")
+        mobilityWeeklyGoal = d.integer(forKey: "mobilityWeeklyGoal")
+        heightCm = d.double(forKey: "heightCm")
         recapDismissedWeek = d.double(forKey: "recapDismissedWeek")
     }
 

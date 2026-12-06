@@ -36,7 +36,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Takes progress photos. They stay in this app on this iPhone, not in your Photos library.</string>
+	<string>Takes progress photos and runs the monthly mobility check with on-device body tracking. Photos stay in this app on this iPhone, and check clips are deleted unless you keep them.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Locks your progress photos with Face ID.</string>
 	<key>NSHealthShareUsageDescription</key>

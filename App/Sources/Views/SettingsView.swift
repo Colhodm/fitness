@@ -83,6 +83,16 @@ struct SettingsView: View {
             } footer: {
                 Text("A summary of your week arrives Sundays at 6 pm. The recap card on Today stays either way.")
             }
+            Section {
+                Stepper("Mobility work: \(settings.mobilityWeeklyGoal) days / week", value: $settings.mobilityWeeklyGoal, in: 1...7)
+                Stepper(value: $settings.heightCm, in: 120...220, step: 1) {
+                    HStack { Text("Your height"); Spacer(); Text("\(Int(settings.heightCm)) cm").foregroundStyle(Palette.secondary) }
+                }
+            } header: {
+                Text("Mobility")
+            } footer: {
+                Text("The camera check uses your height to turn the picture into centimetres.")
+            }
             Section("Progress photos") {
                 Toggle("Lock with Face ID", isOn: Binding(get: { settings.photoLock }, set: { on in
                     Task {

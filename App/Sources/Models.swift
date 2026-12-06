@@ -238,6 +238,7 @@ final class SetRecord {
     var rpe: Double = 0
     var completedAt: Date?
     var entry: WorkoutEntry?
+    @Relationship(deleteRule: .cascade, inverse: \SetFlag.set) var flags: [SetFlag] = []
 
     init(order: Int, isWarmup: Bool = false, weight: Double = 0, reps: Int = 0, seconds: Int = 0, distance: Double = 0) {
         self.order = order
@@ -312,5 +313,6 @@ final class ProgressPhoto {
 }
 
 enum AppSchema {
-    static let models: [any PersistentModel.Type] = [Exercise.self, Routine.self, RoutineItem.self, Workout.self, WorkoutEntry.self, SetRecord.self, RunTag.self, ManualWeighIn.self, ProgressPhoto.self]
+    static let models: [any PersistentModel.Type] = [Exercise.self, Routine.self, RoutineItem.self, Workout.self, WorkoutEntry.self, SetRecord.self, RunTag.self, ManualWeighIn.self, ProgressPhoto.self,
+                                                   MobilityArea.self, MobilityEntry.self, MobilityCheck.self, MobilityDrill.self, SetFlag.self]
 }

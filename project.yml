@@ -52,7 +52,7 @@ targets:
         UIRequiredDeviceCapabilities: [healthkit]
         NSHealthShareUsageDescription: Reads weight and body composition from your scale (e.g. Renpho), and runs with routes, distance and heart rate.
         NSHealthUpdateUsageDescription: Saves your lifting sessions as strength training workouts, treadmill runs and walks you log from a photo, and manual weigh-ins to Apple Health.
-        NSCameraUsageDescription: Takes progress photos. They stay in this app on this iPhone, not in your Photos library.
+        NSCameraUsageDescription: Takes progress photos and runs the monthly mobility check with on-device body tracking. Photos stay in this app on this iPhone, and check clips are deleted unless you keep them.
         NSFaceIDUsageDescription: Locks your progress photos with Face ID.
         CFBundleURLTypes:
           - CFBundleURLName: liftrunbody

@@ -233,3 +233,68 @@ extension WorkoutSession {
     }
 }
 #endif
+
+#if DEBUG
+/// Three months of mobility data for Simulator screenshots.
+enum SampleMobility {
+    @MainActor
+    static func seed(_ context: ModelContext, now: Date = Date()) {
+        guard ((try? context.fetchCount(FetchDescriptor<MobilityArea>())) ?? 0) == 0 else { return }
+        let day = 86_400.0
+        func ago(_ d: Double) -> Date { now.addingTimeInterval(-d * day) }
+        let weekStart = Analytics.weekStart(now)
+        let thisWeek = (0..<7).map { weekStart.addingTimeInterval(Double($0) * day + 7 * 3600) }.filter { $0 < now }
+        for (i, k) in MobilityAreaKind.allCases.enumerated() {
+            let a = MobilityArea(kind: k, order: i)
+            context.insert(a)
+            for (j, d) in k.defaultDrills.enumerated() {
+                let drill = MobilityDrill(name: d.0, detail: d.1, minutes: d.2, order: j)
+                context.insert(drill)
+                drill.area = a
+                let n = k == .ankles ? 3 : k == .hips ? 2 : 0
+                drill.completions = Array(thisWeek.suffix(n))
+                // Earlier weeks: 4 days each for the streak.
+                for w in 1...4 { for dd in [0, 2, 4, 5] { drill.completions.append(weekStart.addingTimeInterval(Double(-7 * w + dd) * day + 7 * 3600)) } }
+            }
+        }
+        let kneeToWall: [(Double, Double, Double)] = [(98, 3, 10), (84, 4, 10), (70, 5, 11), (56, 5, 10), (42, 6, 11), (28, 7, 11), (14, 7, 11)]
+        for (d, l, r) in kneeToWall { context.insert(MobilityEntry(date: ago(d), metric: .kneeToWall, left: l, right: r)) }
+        for (d, l, r) in [(91.0, 24.0, 22.0), (63, 22, 21), (35, 20, 19), (7, 19, 18)] { context.insert(MobilityEntry(date: ago(d), metric: .butterfly, left: l, right: r)) }
+        for (d, l, r) in [(77.0, -6.0, -4.0), (49, -4, -3), (21, -3, -2)] { context.insert(MobilityEntry(date: ago(d), metric: .sitReach, left: l, right: r)) }
+        for (d, l, r) in [(80.0, 12.0, 6.0), (52, 10, 5), (10, 9, 5)] { context.insert(MobilityEntry(date: ago(d), metric: .backScratch, left: l, right: r)) }
+        let checks: [(Double, Double, Double, (Double, Double), (Double, Double), Double)] = [
+            (88, -9, 4, (24, 34), (156, 158), -4),
+            (58, -7, 3.5, (25, 35), (158, 160), -3),
+            (28, -6, 3, (26, 34), (160, 162), -2),
+        ]
+        for (d, depth, shift, ankle, reach, toe) in checks {
+            let c = MobilityCheck(date: ago(d))
+            if d == 28 { c.tightRaw = [TightSpot.leftAnkle.rawValue] }
+            context.insert(c)
+            context.insert(MobilityEntry(date: c.date, metric: .squatDepth, value: depth, checkID: c.uuid))
+            context.insert(MobilityEntry(date: c.date, metric: .hipShift, value: shift, checkID: c.uuid))
+            context.insert(MobilityEntry(date: c.date, metric: .ankleBend, left: ankle.0, right: ankle.1, checkID: c.uuid))
+            context.insert(MobilityEntry(date: c.date, metric: .overheadReach, left: reach.0, right: reach.1, checkID: c.uuid))
+            context.insert(MobilityEntry(date: c.date, metric: .toeTouch, value: toe, checkID: c.uuid))
+        }
+        // Flags on squat sets: three hip pinches in the last two weeks, ankle tightness that has eased.
+        let sets = ((try? context.fetch(FetchDescriptor<SetRecord>())) ?? [])
+            .filter { $0.done && $0.entry?.exercise?.name == "Back Squat" }
+            .sorted { ($0.completedAt ?? .distantPast) < ($1.completedAt ?? .distantPast) }
+        let recentSquats = sets.filter { ($0.completedAt ?? .distantPast) > ago(14) }
+        for s in recentSquats.suffix(3) {
+            let f = SetFlag(date: s.completedAt ?? now, where: .hips, what: .pinch, when: .atDepth, severity: 2, sharp: false, set: s)
+            context.insert(f); f.set = s
+        }
+        for s in sets.filter({ ($0.completedAt ?? .distantPast) < ago(45) && ($0.completedAt ?? .distantPast) > ago(80) && $0.order == 0 }) {
+            let f = SetFlag(date: s.completedAt ?? now, where: .ankles, what: .tight, when: .atDepth, severity: 2, sharp: false, set: s)
+            context.insert(f); f.set = s
+        }
+        if let s = sets.last(where: { ($0.completedAt ?? .distantPast) > ago(28) && $0.order == 0 }) {
+            let f = SetFlag(date: s.completedAt ?? now, where: .ankles, what: .tight, when: .atDepth, severity: 1, sharp: false, set: s)
+            context.insert(f); f.set = s
+        }
+        try? context.save()
+    }
+}
+#endif

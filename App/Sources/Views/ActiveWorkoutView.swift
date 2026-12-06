@@ -36,6 +36,7 @@ struct ActiveWorkoutView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
                         header(w)
+                        WarmupCheckSlot(workout: w)
                         ForEach(w.sortedEntries) { entry in
                             EntryCard(entry: entry, keypad: $keypad).id(entry.persistentModelID)
                         }
@@ -116,16 +117,34 @@ struct ActiveWorkoutView: View {
     }
 }
 
+struct FlagTarget: Identifiable {
+    let set: SetRecord
+    let label: String
+    var id: PersistentIdentifier { self.set.persistentModelID }
+}
+
 struct EntryCard: View {
     @EnvironmentObject var session: WorkoutSession
     let entry: WorkoutEntry
     @Binding var keypad: KeypadTarget?
+    @State private var flagging: FlagTarget?
 
     private var ex: Exercise { entry.exercise! }
     private var isExpanded: Bool { session.expanded == entry.persistentModelID }
 
     var body: some View {
-        if entry.exercise == nil { EmptyView() } else if isExpanded { expanded } else { collapsed }
+        Group {
+            if entry.exercise == nil { EmptyView() } else if isExpanded { expanded } else { collapsed }
+        }
+        .sheet(item: $flagging) { t in FlagSetSheet(set: t.set, setLabel: t.label).presentationDetents([.large]) }
+        #if DEBUG
+        .onAppear {
+            if ProcessInfo.processInfo.arguments.contains("-flagSheet"), entry.order == 0,
+               let s = entry.workingSets.last(where: \.done) {
+                flagging = FlagTarget(set: s, label: "\(entry.workingSets.firstIndex { $0 === s }.map { $0 + 1 } ?? 1)")
+            }
+        }
+        #endif
     }
 
     private var supersetLabel: String? {
@@ -300,10 +319,11 @@ struct EntryCard: View {
                 SetRow(set: set, label: set.isWarmup ? "W" : "\((working.firstIndex { $0 === set } ?? 0) + 1)",
                        kind: ex.kind, previous: session.previousSet(set, in: entry), keypad: $keypad)
                     .contextMenu {
+                        Button("Flag how it felt", systemImage: "flag") { flagging = FlagTarget(set: set, label: set.isWarmup ? "W" : "\((working.firstIndex { $0 === set } ?? 0) + 1)") }
                         Button("Delete set", systemImage: "trash", role: .destructive) { session.delete(set) }
                     }
             }
-            Text("Pre-filled from your last set · swipe right or tap ✓ to log · tap a number to change it")
+            Text("Pre-filled from your last set · swipe right or tap ✓ to log · long-press to flag how it felt")
                 .font(.system(size: 12)).foregroundStyle(Palette.secondary).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity).padding(.top, 8)
             Button { session.addSet(to: entry) } label: {
@@ -351,7 +371,11 @@ struct SetRow: View {
     var body: some View {
         let fields = SetKeypad.fields(for: kind)
         HStack(spacing: 8) {
-            Text(label).font(.system(size: 15, weight: .semibold)).frame(width: 30, alignment: .leading)
+            HStack(spacing: 2) {
+                Text(label).font(.system(size: 15, weight: .semibold))
+                if !set.flags.isEmpty { Image(systemName: "flag.fill").font(.system(size: 9)).foregroundStyle(Palette.yellow) }
+            }
+            .frame(width: 30, alignment: .leading)
             Text(previous.map { kind == .bodyweight && $0.weight == 0 ? "\($0.reps)" : Analytics.setText($0, kind) } ?? "–")
                 .font(.system(size: 15)).foregroundStyle(Palette.secondary).frame(maxWidth: .infinity, alignment: .leading).lineLimit(1)
             valueBox(fields.0)

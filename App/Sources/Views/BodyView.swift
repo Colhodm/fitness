@@ -10,6 +10,7 @@ struct BodyView: View {
     @Query(sort: \ProgressPhoto.date, order: .reverse) private var photos: [ProgressPhoto]
     @State private var range: ChartRange = .m1
     @State private var logging = false
+    @State private var segment = 0
 
     private var staleDays: Int? {
         guard let last = health.latestHealthWeight else { return nil }
@@ -31,9 +32,13 @@ struct BodyView: View {
                     }
                 }
                 Spacer()
-                CircleIconButton(system: "plus", tint: Palette.cyan) { logging = true }
+                if segment == 0 { CircleIconButton(system: "plus", tint: Palette.cyan) { logging = true } }
             }
             .padding(.top, 8)
+            SegmentedPicker(options: [(0, "Weight"), (1, "Mobility")], selection: $segment)
+            if segment == 1 {
+                MobilityHome()
+            } else {
             if !health.isConnected && points.isEmpty {
                 NoticeCard(icon: "heart.text.square", tint: Palette.cyan, title: "Connect Apple Health",
                            message: "Renpho writes weight, body fat and lean mass to Apple Health. Connect to see your trend here, or log weight manually.",
@@ -54,7 +59,11 @@ struct BodyView: View {
             }
             photosCard
             if !points.isEmpty && staleDays == nil { recentList }
+            }
         }
+        #if DEBUG
+        .onAppear { if ProcessInfo.processInfo.arguments.contains("-mobility") { segment = 1 } }
+        #endif
         .toolbar(.hidden, for: .navigationBar)
         .sheet(isPresented: $logging) { LogWeightSheet().presentationDetents([.height(300)]) }
     }
