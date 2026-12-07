@@ -319,7 +319,9 @@ struct EntryCard: View {
                 SetRow(set: set, label: set.isWarmup ? "W" : "\((working.firstIndex { $0 === set } ?? 0) + 1)",
                        kind: ex.kind, previous: session.previousSet(set, in: entry), keypad: $keypad)
                     .contextMenu {
-                        Button("Flag how it felt", systemImage: "flag") { flagging = FlagTarget(set: set, label: set.isWarmup ? "W" : "\((working.firstIndex { $0 === set } ?? 0) + 1)") }
+                        if set.done {
+                            Button("Flag how it felt", systemImage: "flag") { flagging = FlagTarget(set: set, label: set.isWarmup ? "W" : "\((working.firstIndex { $0 === set } ?? 0) + 1)") }
+                        }
                         Button("Delete set", systemImage: "trash", role: .destructive) { session.delete(set) }
                     }
             }
