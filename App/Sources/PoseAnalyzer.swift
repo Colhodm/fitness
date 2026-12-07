@@ -154,7 +154,7 @@ final class PoseAnalyzer {
             let bends = [Self.shinAngle(f[.lKnee], f[.lAnkle]), Self.shinAngle(f[.rKnee], f[.rAnkle])]
             labels = [(depthCm >= 0 ? "Hip \(Mobility.num(depthCm)) cm below knee" : "Hip \(Mobility.num(-depthCm)) cm above knee", knee)]
             if let b = bends.compactMap({ $0 }).max() { labels.append(("Ankle bend \(Mobility.num(b))°", ankle)) }
-            if !down, hipY < stand - legPx * 0.3 { down = true; repBottomHip = .infinity; repAnkle = [nil, nil] }
+            if !down, hipY < stand - legPx * 0.15 { down = true; repBottomHip = .infinity; repAnkle = [nil, nil] }
             if down {
                 if hipY < repBottomHip {
                     repBottomHip = hipY
@@ -162,7 +162,7 @@ final class PoseAnalyzer {
                     if let l = f[.lHip], let r = f[.rHip] { repShift = Double(l.y - r.y) * cm } else { repShift = 0 }
                 }
                 for i in 0..<2 { if let b = bends[i] { repAnkle[i] = max(repAnkle[i] ?? 0, b) } }
-                if hipY > stand - legPx * 0.12 {
+                if hipY > stand - legPx * 0.06 {
                     down = false
                     depths.append(repDepth); shifts.append(repShift)
                     for i in 0..<2 { if let a = repAnkle[i] { ankles[i].append(a) } }
