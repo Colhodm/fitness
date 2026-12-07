@@ -550,6 +550,7 @@ struct WarmupCheckSlot: View {
                     a.lastSkipped = Date(); try? context.save()
                     withAnimation { hidden = true }
                 }
+                .id(a.persistentModelID)
             }
         }
         .fullScreenCover(isPresented: $camera, onDismiss: { if !Mobility.cameraDue(checks) { hidden = true } }) { CameraCheckView() }
